@@ -87,3 +87,134 @@
 |ORG_TYPE|VARCHAR2(128)|街道类型:A,B,C|
 |APP_JQTYPE|VARCHAR2(1280)|郊区审核数组|
 |APP_SQTYPE|VARCHAR2(1280)|市区审核数组|
+
+> TB_APP_TEMP_JQ (郊区部门审核指标模板详情)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|FORMULA_YEAR|VARCHAR2(128)|年份|
+|ORG_ID_JQ|VARCHAR2(128)|郊区部门id|
+|FORMULA_ID|VARCHAR2(128)|审核指标id|
+|COLUMN_NUM|NUMBER(*)|序号|
+|ORG_NUMBER|VARCHAR2(128)|机构编号|
+|COLUMN_CNAME|VARCHAR2(256)|指标中文名称|
+|ORG_NAME|VARCHAR2(128)|机构中文名称|
+
+> TB_APP_TEMP_SQ (市区部门审核指标模板详情)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|FORMULA_YEAR|VARCHAR2(128)|年份|
+|ORG_ID_SQ|VARCHAR2(128)|市区部门id|
+|FORMULA_ID|VARCHAR2(128)|指标id|
+|COLUMN_NUM|NUMBER(*)|序号|
+|ORG_NUMBER|VARCHAR2(128)|机构编号|
+|COLUMN_CNAME|VARCHAR2(256)|指标中文名称|
+|ORG_NAME|VARCHAR2(128)|机构中文名称|
+
+
+> TB_APP_MES_JQ (郊区部门退回信息)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|ORG_ID_JD|VARCHAR2(256)|街道id|
+|ORG_ID_JQ|VARCHAR2(256)|郊区部门id|
+|ORG_NUMBER_JQ|VARCHAR2(256)|郊区部门代号|
+|MES_YEAR|VARCHAR2(256)|年份|
+|MES_TITLE|VARCHAR2(1024)|退回原因|
+
+> TB_APP_MES_SQ (市区部门退回信息)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|ORG_ID_JQ|VARCHAR2(256)|郊区部门id|
+|ORG_ID_SQ|VARCHAR2(256)|市区部门id|
+|ORG_NUMBER_SQ|VARCHAR2(256)|市区部门代号|
+|MES_YEAR|VARCHAR2(256)|年份|
+|MES_TITLE|VARCHAR2(1024)|退回原因|
+
+
+> TB_BASESYS (基础信息表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|YEAR|VARCHAR2(128)|年份|
+|BZZF|VARCHAR2(128)|比重增幅|
+|ORG_DH|VARCHAR2(128)|机构代号|
+
+> TB_TASK_INFO (报送任务表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|TASK_YEAR|VARCHAR2(128)|年度|
+|TASK_END_TIME|VARCHAR2(128)|截止日期|
+|TASK_TEXT|VARCHAR2(1280)|报送要求|
+|TASK_PATH|VARCHAR2(128)|考核指标路径(向后兼容上传,目前是预制的)|
+|TASK_TYPE|VARCHAR2(8)|0保存,1启动|
+|TASK_INFO_ID|VARCHAR2(128)|主键|
+
+
+> TB_USER_INFO (用户信息表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|LOGIN_ID|VARCHAR2(128)|登陆名|
+|LOGIN_PWD|VARCHAR2(128)|密码|
+|USER_NAME|VARCHAR2(128)|姓名|
+|USER_SEX|VARCHAR2(8)|性别|
+|USER_ADDRESS|VARCHAR2(128)|地址|
+|USER_EMAIL|VARCHAR2(128)|邮箱|
+|ORG_ID|VARCHAR2(128)|单位id|
+|USER_CARD|VARCHAR2(128)|身份证号|
+|REG_TIME|VARCHAR2(128)|注册时间|
+|USER_EMS|VARCHAR2(128)|邮编|
+|USER_ZW|VARCHAR2(128)|职务|
+|USER_AGE|VARCHAR2(128)|年龄|
+|USER_PHO|VARCHAR2(128)|手机号|
+
+> TB_USER_ROLE (用户角色表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|ORLEUSER_ID|VARCHAR2(128)|主键|
+|LOGIN_ID|VARCHAR2(128)|用户id|
+|ROLE_ID|VARCHAR2(128)|角色id|
+
+> TB_ROLE_INFO (角色信息表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|ROLE_ID|VARCHAR2(128)|角色id|
+|ROLE_NAME|VARCHAR2(128)|角色名|
+|ROLE_ORDER|VARCHAR2(128)|排序|
+|ROLE_TEXT|VARCHAR2(1024)|描述|
+
+> TB_ROLE_MENU (角色菜单表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|ROLEMENU_ID|VARCHAR2(128)|主键|
+|ROLE_ID|VARCHAR2(128)|角色|
+|MENU_ID|VARCHAR2(128)|菜单|
+
+> TB_MENU_INFO (菜单信息表)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|MENU_ID|VARCHAR2(128)|菜单id|
+|MENU_NAME|VARCHAR2(128)|菜单名|
+|MENU_URL|VARCHAR2(128)|菜单url|
+|MENU_LV|VARCHAR2(128)|菜单级别|
+|MENU_ORDER|VARCHAR2(128)|排序|
+|PAR_ID|VARCHAR2(128)|父节点id,顶级节点就是99|
+
+
+> TB_LOG_INFO (日志信息)
+
+|字段名称|字段类型|说明|
+|:--:|:--:|:--|
+|LOG_ID|VARCHAR2(128)|日志id|
+|LOG_INFO|VARCHAR2(2048)|日志内容|
+|LOGIN_ID|VARCHAR2(128)|操作人id|
+|PUT_TIME|VARCHAR2(128)|操作时间|
+|USER_NAME|VARCHAR2(128)|用户名|
